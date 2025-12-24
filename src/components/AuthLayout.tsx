@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect } from 'react';
-import { Layout, Menu, Avatar, Dropdown, Button, Typography } from 'antd';
+import { Layout, Menu, Avatar, Dropdown, Button, Typography, notification } from 'antd';
 import {
   CarOutlined,
   UserOutlined,
@@ -33,6 +33,10 @@ export default function AuthLayout({ children }: AuthLayoutProps) {
 
   const handleLogout = () => {
     logout();
+    notification.success({
+      message: 'Logout realizado com sucesso!',
+      description: 'Até logo!',
+    });
     router.push('/login');
   };
 

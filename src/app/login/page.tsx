@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { Form, Input, Button, Card, Typography, Space } from 'antd';
+import { Form, Input, Button, Card, Typography, Space, notification } from 'antd';
 import { UserOutlined, LockOutlined, CarOutlined } from '@ant-design/icons';
 import { useRouter } from 'next/navigation';
 import { useAuthStore } from '@/store/authStore';
@@ -25,9 +25,17 @@ export default function LoginPage() {
     setLoading(true);
     try {
       await login(values);
+      const { usuario } = useAuthStore.getState();
+      notification.success({
+        message: 'Login realizado com sucesso!',
+        description: `Bem-vindo(a), ${usuario?.nome || 'Usuário'}!`,
+      });
       router.push('/carros');
-    } catch (error) {
-      // Erro já tratado no store
+    } catch (error: any) {
+      notification.error({
+        message: 'Erro no Login',
+        description: error.response?.data?.message || 'Credenciais inválidas.',
+      });
     } finally {
       setLoading(false);
     }
@@ -49,7 +57,7 @@ export default function LoginPage() {
           boxShadow: '0 8px 24px rgba(0,0,0,0.15)',
         }}
       >
-        <Space direction="vertical" size="large" style={{ width: '100%' }}>
+        <Space orientation="vertical" size="large" style={{ width: '100%' }}>
           <div style={{ textAlign: 'center' }}>
             <CarOutlined style={{ fontSize: 48, color: '#1890ff' }} />
             <Title level={2} style={{ marginTop: 16, marginBottom: 8 }}>
